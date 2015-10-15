@@ -14,7 +14,7 @@ All requests other than the initial "Authentication" request must pass an additi
 
 Parameter (key)  | Type | Max Length | Description | Required
 -------------    | ---- | ---------- | ----------  | --------
-uuid | string | TBD | uuid provided by authentication request | Yes
+authKey | string | TBD | uuid provided by authentication request | Yes
 ---
 #### Authentication
 Parameter (key)  | Type | Max Length | Description | Required
