@@ -3,6 +3,18 @@ This document defines the format of the request data to be sent to the API throu
 
 The JSON should not contain nested objects or arrays (objects inside of objects, objects inside of arrays, etc).  The outermost object should contain keys that only map to values of 'primitive' types like numbers and strings.
 
+##### Example
+    {
+        "companyID": "SomeCompany",
+        "password": "companypassword"
+    }
+
+#### Important Note
+All requests other than the initial "Authentication" request must pass an additional parameter defined here.
+
+Parameter (key)  | Type | Max Length | Description | Required
+-------------    | ---- | ---------- | ----------  | --------
+uuid | string | TBD | uuid provided by authentication request | Yes
 ---
 #### Authentication
 Parameter (key)  | Type | Max Length | Description | Required
@@ -23,4 +35,4 @@ Parameter (key)  | Type | Max Length | Description | Required
 -------------    | ---- | ---------- | ----------  | --------
 location | string | 64 | Location/site where the issue is occurring | TBD
 description | string | 16 |  Description of the issue | Yes
-photo | string | TBD | Image taken by the employee as a base64 encoded string | No (but recommended)
+photo | string | TBD | Image taken by the employee as a base64 encoded string | No (but highly recommended)
