@@ -50,7 +50,7 @@ These workflows are a rough description of what will be implemented. In a couple
 >   - The received data is rejected
 >   - The web server replies with a “408 Request Timeout” HTTP Response
 
-#### Data Retrieval and Submission
+#### Ticket Submission
 
 > **URI**: /submit-ticket  
 > **Method**: POST  
