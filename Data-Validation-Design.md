@@ -3,7 +3,11 @@
 
 # Data Validation Implementation Design
 
-Usage of a validator for a given view function should take the form of a decorator that takes a single argument, which is a concrete implementation (child) of a base Validator class.  The decorator should create an instance of the concrete `Validator` with the request and call the `validate()` method of the `Validator`.  If the validation fails, the decorator should return the `FailureResponse` returned by the `Validator` appropriately as JSON (see the documentation on `FailureResponse` for how to do this). Exceptions thrown by the `Validator` should be caught and an appropriate `FailureResponse` should be returned (also as JSON).  Otherwise, if validations are successful and no exceptions are thrown, the view function should be run as usual.  
+Usage of a validator for a given view function should take the form of a decorator that takes a single argument, which is a concrete implementation (child) of a base Validator class.  
+
+The decorator should create an instance of the concrete `Validator` with the request and call the `validate()` method of the `Validator`.  
+
+If the validation fails, the decorator should return the `FailureResponse` returned by the `Validator` appropriately as JSON (see the documentation on `FailureResponse` for how to do this). Exceptions thrown by the `Validator` should be caught and an appropriate `FailureResponse` should be returned (also as JSON).  Otherwise, if validations are successful and no exceptions are thrown, the view function should be run as usual.  
 
 ```
 @app.route(...)
@@ -15,25 +19,37 @@ def some_view_function():
 
 ## Field Classes
 The base `Field` class should take in two parameters in its `__init__` method: `name`, which is the name of the attribute (key) in the JSON of the request, and `required`, which is a boolean of whether the field is required to exist in the JSON.  It should set both of these parameters as attributes of itself.
+
 The base `Field` class should set an attribute named `default_success_msg` to be returned if validation is successful.  This will act as a constant as the message to return if validation is successful.  This should not be set in `__init__` but rather as an attribute directly under the class declaration.
+
 The base `Field` class should implement a `success()` method that simply returns the tuple (True, self.default_success_msg) to act as a helper when validation is successful.
+
 The base `Field` class should implement a `validate(data)` method that always returns `self.success()` to signify that the field was validated successfully (as a default).
 
 A subclass of `Field` should be implemented for each of the data types that may need to be validated (ex. `StringField` and `ImageField`).  
+
 Each concrete implementation should take in parameters in their `__init__` that are specific to that type of field and set them as attributes.  For instance, a StringField may take in a min_length and max_length, while a NumberField may take in a max_value and min_value.  
+
 All children of `Field` (and children of these and so on) should override `validate(data)` and call `validate` on their parent as the first statement of the method. If the parent's validation fails, the `Field` should return the data returned by the parent's validation method.  Otherwise, the method should continue normally. 
+
 The body of these `validate(data)` methods should validate the data as it relates to the concrete `Validator`.  For instance, `StringValidator` should validate that the data is of the correct type and its length is within the bounds of min_length and max_length.  An `EmailValidator` could then inherit `StringValidator` and validate only that the email is of the correct format, knowing that `StringValidator` validated length and type already. 
+
 Upon validation failure, each `validate(data)` method should return a tuple of `(success, message)`, where `success` is a boolean of whether validation was successful and `message` is a message describing the reason.  If the validation is successful, `self.success()` should be returned (which ultimately returns a tuple of (True, self.default_success_msg)).
 
 
 ## Validator Classes
 
 The base `Validator` class must take in the current request as a parameter of its `__init__` method and store it as an attribute. 
+
 The base `Validator` class must implement a method named `validate()`.  If at any time validation fails for any reason, the method should return an instance of `FailureResponse` containing information about the failure.
+
 The base `Validator` class should have an attribute named 'fields' that is set to an empty list.  
 Each concrete `Validator` only needs to do one thing: override the 'fields' attribute with a list of concrete `Field`s with correct data to be validated.
 
 The method should first validate that the request data is valid JSON.  
+
 Then, the method should ensure that the required fields exist in the JSON.  A field is said to exist if there is a key for that field in the upper-level JSON object.
+
 Finally, the method should iterate through the fields defined in the concrete `Validator` and call the `validate(...)` method on each of the fields.  If a field is marked as optional, `validate(...)` should only be called if the field exists in the JSON.  
+
 If a field's `validate(...)` fails, a `FailureResponse` should be returned containing the failure message returned by the method.
