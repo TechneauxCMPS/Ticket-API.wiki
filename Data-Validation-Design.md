@@ -24,15 +24,17 @@ The base `Field` class should set an attribute named `default_success_msg` to be
 
 The base `Field` class should implement a `success()` method that simply returns the tuple (True, self.default_success_msg) to act as a helper when validation is successful.
 
-The base `Field` class should implement a `validate(data)` method that always returns `self.success()` to signify that the field was validated successfully (as a default).
+The base `Field` class should implement a list of validators and a `validate(value)` method that iterates through the validators and calls each on the value to validate.  If all validators return success, `validate(value)` will return `self.success()` to signify that the field was validated successfully.
+
+The base `Field` class' `validate(value)` should test the value based on `required` before iterating through the list of validators.
 
 A subclass of `Field` should be implemented for each of the data types that may need to be validated (ex. `StringField` and `ImageField`).  
 
 Each concrete implementation should take in parameters in their `__init__` that are specific to that type of field and set them as attributes.  For instance, a StringField may take in a min_length and max_length, while a NumberField may take in a max_value and min_value.  
 
-All children of `Field` (and children of these and so on) should override `validate(data)` and call `validate` on their parent as the first statement of the method. If the parent's validation fails, the `Field` should return the data returned by the parent's validation method.  Otherwise, the method should continue normally. 
+All children of `Field` (and children of these and so on) should override `_validate(value)` to validate the specifics of that data type.  It is important to note that the user only needs to implement the validation that is not covered in the parent class.
 
-The body of these `validate(data)` methods should validate the data as it relates to the concrete `Validator`.  For instance, `StringValidator` should validate that the data is of the correct type and its length is within the bounds of min_length and max_length.  An `EmailValidator` could then inherit `StringValidator` and validate only that the email is of the correct format, knowing that `StringValidator` validated length and type already. 
+The body of these `_validate(value)` methods should validate the data as it relates to the concrete `Field`.  For instance, `StringField` should validate that the data is of the correct type and its length is within the bounds of min_length and max_length.  An `EmailField` could then inherit `StringField` and validate only that the email is of the correct format, knowing that `StringField` validated length and type already. 
 
 Upon validation failure, each `validate(data)` method should return a tuple of `(success, message)`, where `success` is a boolean of whether validation was successful and `message` is a message describing the reason.  If the validation is successful, `self.success()` should be returned (which ultimately returns a tuple of (True, self.default_success_msg)).
 
