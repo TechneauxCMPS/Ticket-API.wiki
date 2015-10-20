@@ -17,7 +17,7 @@ def some_view_function():
     ...
 ```
 
-## Field Classes
+## Field Classes (fields.py)
 The base `Field` class should take in two parameters in its `__init__` method: `name`, which is the name of the attribute (key) in the JSON of the request, and `required`, which is a boolean of whether the field is required to exist in the JSON.  It should set both of these parameters as attributes of itself.
 
 The base `Field` class should set an attribute named `default_success_msg` to be returned if validation is successful.  This will act as a constant as the message to return if validation is successful.  This should not be set in `__init__` but rather as an attribute directly under the class declaration.
@@ -39,7 +39,7 @@ The body of these `_validate(value)` methods should validate the data as it rela
 Upon validation failure, each `validate(data)` method should return a tuple of `(success, message)`, where `success` is a boolean of whether validation was successful and `message` is a message describing the reason.  If the validation is successful, `self.success()` should be returned (which ultimately returns a tuple of (True, self.default_success_msg)).
 
 
-## Validator Classes
+## Validator Classes (validators.py)
 
 The base `Validator` class must take in the current request as a parameter of its `__init__` method and store it as an attribute. 
 
