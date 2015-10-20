@@ -55,3 +55,12 @@ Once the JSON string is loaded, you can call `data.get(field.name)` and pass thi
 Finally, the method should iterate through the fields defined in the concrete `Validator` and call the `validate(value)` method on each of the fields.
 
 If a field's `validate(...)` fails, a `FailureResponse` should be returned containing the failure message returned by the method.
+
+
+## FailureResponse (response.py)
+
+`FailureResponse` must take in an error_code, nice_message, debug_message, and an optional traceback string defaulted to 'No traceback` in its `__init__` method. 
+
+`FailureResponse` must implement a method called `as_json()` which will convert the provided data into json via the `json.dumps()` method.
+
+`FailureResponse` must, lastly, implement a method called `response()` which will return flask's `make_response(self.as_json(), self.error_code)`. If possible, this function may also take in a headers dictionary and update the response headers before returning it.
