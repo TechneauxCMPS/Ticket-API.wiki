@@ -25,10 +25,10 @@ password | string | 16 |  'password' field of the authentication | Yes
 #### Employee Information Storage
 Parameter (key)  | Type | Max Length | Description | Required
 -------------    | ---- | ---------- | ----------  | -------
-firstName | string | 32 | First name of the employee | Yes
-lastName | string | 32 |  Last name of the employee | Yes
-email | string | 64 |  Email of the employee | Yes
-phoneNumber | string | 32 |  Phone number of the employee | Yes
+firstName | string | 32 | First name of the employee | No
+lastName | string | 32 |  Last name of the employee | No
+email | string | 64 |  Email of the employee | No
+phoneNumber | string | 32 |  Phone number of the employee | No
 ---
 #### Ticket Submission
 Parameter (key)  | Type | Max Length | Description | Required
