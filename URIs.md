@@ -32,7 +32,7 @@ These workflows are a rough description of what will be implemented. In a couple
 > **URI**: /update-employee  
 > **Method**: POST  
 >
-> **Description**: This method will allow the application to update an employee's information such as: employee name, company name, phone number, and email address.
+> **Description**: This method will allow the application to update an employee's information such as: employee name, phone number, and email address.
 >
 > **Workflow**:
 > - The application sends a request to update the user information
