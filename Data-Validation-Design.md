@@ -45,13 +45,13 @@ The base `Validator` class must take in the current request as a parameter of it
 
 The base `Validator` class must implement a method named `validate()`.  If at any time validation fails for any reason, the method should return an instance of `FailureResponse` containing information about the failure.
 
-The base `Validator` class should have an attribute named 'fields' that is set to an empty list.  
-Each concrete `Validator` only needs to do one thing: override the 'fields' attribute with a list of concrete `Field`s with correct data to be validated.
+The base `Validator` class should have an attribute named 'self.fields' that is set to an empty list.  
+Each concrete `Validator` only needs to do one thing: override the 'self.fields' attribute with a list of concrete `Field`s with correct data to be validated.
 
-The method should first validate that the request data is valid JSON.  
+The method should first validate that the request data is valid JSON.  This can be done by a call to `json.loads(string_data)` (Note that `json` needs to be imported: `import json`).  If it throws an exception, the string is not valid JSON.
 
-Then, the method should ensure that the required fields exist in the JSON.  A field is said to exist if there is a key for that field in the upper-level JSON object.
+Once the JSON string is loaded, you can call `data.get(field.name)` and pass this into the `field.validate(value)` method (i.e. `field.validate(data.get(field.name))`).
 
-Finally, the method should iterate through the fields defined in the concrete `Validator` and call the `validate(...)` method on each of the fields.  If a field is marked as optional, `validate(...)` should only be called if the field exists in the JSON.  
+Finally, the method should iterate through the fields defined in the concrete `Validator` and call the `validate(value)` method on each of the fields.
 
 If a field's `validate(...)` fails, a `FailureResponse` should be returned containing the failure message returned by the method.
