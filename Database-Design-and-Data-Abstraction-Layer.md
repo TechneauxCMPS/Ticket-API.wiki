@@ -36,3 +36,4 @@ authKey | String | 32 | GUID of the Session instance creating the ticket. | No |
 
 
 # ERD
+![A sweet diagram.](http://i.imgur.com/iPGPcz0.png)
