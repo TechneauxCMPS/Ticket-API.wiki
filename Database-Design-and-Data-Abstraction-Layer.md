@@ -13,6 +13,8 @@ phoneNumber | String | 32 | The phone number associated with the session. | Yes 
 creationTime | DateTime | - | The DateTime of the session creation. | No | -
 companyID | String | 64 | The credential set that the session used to authenticate. | No | FK
 
+------------------------------------------------------------------------------
+
 #### Company
 A Company is a set of authentication data combined with a company name. These credentials are used during an authentication and are inherently tied to the creation of an instance of the Session entity.
 
@@ -21,6 +23,8 @@ Field | Type | Length | Description | Nullable | Constraints
 companyID | String | 64 | The shortened version of the companyName used to login. | No | PK
 companyName | String | 64 | The canonical name of a company. | No | Unique
 password | String | 16 | The password used for authentication. | No | -
+
+------------------------------------------------------------------------------
 
 #### Ticket
 A Ticket is the core data item of the program. It contains all data necessary to describe an issue as well as a relationship to the session which is responsible for establishing the Ticket instance.
