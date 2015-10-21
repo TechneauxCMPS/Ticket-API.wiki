@@ -34,5 +34,5 @@ phoneNumber | string | 32 |  Phone number of the employee | No
 Parameter (key)  | Type | Max Length | Description | Required
 -------------    | ---- | ---------- | ----------  | --------
 location | string | 64 | Location/site where the issue is occurring | TBD
-description | string | 16 |  Description of the issue | Yes
+description | string | 1024 |  Description of the issue | Yes
 photo | string | TBD | Image taken by the employee as a base64 encoded string | No (but highly recommended)
