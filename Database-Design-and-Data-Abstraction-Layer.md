@@ -6,8 +6,8 @@ A Session is a loose coupling of employee data to an authenticated installation 
 Field | Type | Length | Description | Nullable | Constraints
 ----- | ---- | ------ | ----------- | -------- | -----------
 authKey | String | 36 | The GUID generated after authentication. | No | PK
-first_name | String | 32 | First name associated with the session. | Yes | -
-last_name | String | 32 | Last name associated with the session. | Yes | -
+firstName | String | 32 | First name associated with the session. | Yes | -
+lastName | String | 32 | Last name associated with the session. | Yes | -
 email | String | 64 | The email associated with the session. | Yes | -
 phoneNumber | String | 32 | The phone number associated with the session. | Yes | -
 creationTime | DateTime | - | The DateTime of the session creation. | No | -
@@ -32,3 +32,6 @@ description | String | 1024 | Description of the issue. | No | -
 location | String | 64 | Location/site where the issue is occurring. | Yes | -
 photo | String | TBD | Image taken by the employee as a base64 encoded string. | Yes | -
 authKey | String | 32 | GUID of the Session instance creating the ticket. | No | FK
+
+
+# ERD
