@@ -1,0 +1,34 @@
+# Entities and Fields
+
+#### Session
+A Session is a loose coupling of employee data to an authenticated installation of the mobile application. After authentication, a GUID is generated as the PK for a row of the table and the update employee information fields is responsible for populating the fields.
+
+Field | Type | Length | Description | Nullable | Constraints
+----- | ---- | ------ | ----------- | -------- | -----------
+authKey | String | 36 | The GUID generated after authentication. | No | PK
+first_name | String | 32 | First name associated with the session. | Yes | -
+last_name | String | 32 | Last name associated with the session. | Yes | -
+email | String | 64 | The email associated with the session. | Yes | -
+phoneNumber | String | 32 | The phone number associated with the session. | Yes | -
+creationTime | DateTime | - | The DateTime of the session creation. | No | -
+companyID | String | 64 | The credential set that the session used to authenticate. | No | FK
+
+#### Company
+A Company is a set of authentication data combined with a company name. These credentials are used during an authentication and are inherently tied to the creation of an instance of the Session entity.
+
+Field | Type | Length | Description | Nullable | Constraints
+----- | ---- | ------ | ----------- | -------- | -----------
+companyID | String | 64 | The shortened version of the companyName used to login. | No | PK
+companyName | String | 64 | The canonical name of a company. | No | Unique
+password | String | 16 | The password used for authentication. | No | -
+
+#### Ticket
+A Ticket is the core data item of the program. It contains all data necessary to describe an issue as well as a relationship to the session which is responsible for establishing the Ticket instance.
+
+Field | Type | Length | Description | Nullable | Constraints
+----- | ---- | ------ | ----------- | -------- | -----------
+ticketID | Integer | - | A surrogate key for a ticket instance. | No | PK
+description | String | 1024 | Description of the issue. | No | -
+location | String | 64 | Location/site where the issue is occurring. | Yes | -
+photo | String | TBD | Image taken by the employee as a base64 encoded string. | Yes | -
+authKey | String | 32 | GUID of the Session instance creating the ticket. | No | FK
