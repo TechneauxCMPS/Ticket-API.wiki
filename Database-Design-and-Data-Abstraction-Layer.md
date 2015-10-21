@@ -31,6 +31,7 @@ ticketID | Integer | - | A surrogate key for a ticket instance. | No | PK
 description | String | 1024 | Description of the issue. | No | -
 location | String | 64 | Location/site where the issue is occurring. | Yes | -
 photo | String | TBD | Image taken by the employee as a base64 encoded string. | Yes | -
+creationTime | DateTime | - | The DateTime of the ticket creation. | No | -
 authKey | String | 32 | GUID of the Session instance creating the ticket. | No | FK
 
 
