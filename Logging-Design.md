@@ -8,7 +8,7 @@ The server must be given privileges via apache to write in this directory. You u
 
 name | value
 -----|------
-filename | /var/log/ticket-api.log
+filename | /var/log/ticket-api/ticket-api.log
 format | %(asctime)s [%(levelname)s] [%(module)s.%(funcName)s:%(lineno)d] - %(message)s
 datefmt | %Y-%m-%d %H:%M:%S
 rotate handler | RotatingFileHandler
