@@ -9,7 +9,7 @@ This document lays out the format of the responses from the API.  Response data 
 The formats below only apply for 200 SUCCESS responses.  'Failure' responses (see [URIs](URIs) for the failure HTTP codes for a given request) return a special JSON object that takes the form detailed in the table below.
 
 Key  | Type | Length | Description | Always Exists
--------------    | ---- | ---------- | ---------- 
+-----| ---- | ---------- | ---------- | -------
 niceMessage | string | ?? | A 'nice' error message this could be shown to the user | Yes
 debugMessage | string | ?? | A more technical error message that could be used to debug why a failure was returned   | Yes
 traceback | string | ?? |  In the case of a server exception, the server's traceback will be included | No
