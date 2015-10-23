@@ -55,3 +55,15 @@ Once the JSON string is loaded, you can call `data.get(field.name)` and pass thi
 Finally, the method should iterate through the fields defined in the concrete `Validator` and call the `validate(value)` method on each of the fields.
 
 If a field's `validate(...)` fails, a `FailureResponse` should be returned containing the failure message returned by the method.
+
+## Concrete Validators (validators.py)
+
+We will need a validator class for each request that will be accepted by our server. At the moment, we have three different requests data sets: `authentication`, `employee-info`, and `ticket-submission`. If you will have a look at our [request data](https://github.com/TechneauxCMPS/Ticket-API/wiki/Request-Data) definition, you will see the fields that need to be validated. Any information that is not known for a field should be left blank in the field's constructor and the default will be taken.
+
+For example, our authentication URI will be validating `companyID` and `password`. These are both `StringField` with a `max_length` of 64 and 16 respectively. They are also both required fields. It is also important to notice for data fields such as employee info that we have an `EmailField` even though it is of string type. Please examine the request data definitions and implement the concrete validators for the following:
+
+- AuthInfoValidator
+- EmployeeInfoValidator
+- TicketInfoValidator
+
+Note: re-defining the `fields` list with a list of `StringField`, `EmailField`, etc. in each concrete validator should be sufficient
