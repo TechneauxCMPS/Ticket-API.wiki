@@ -23,8 +23,8 @@ Key  | Type | Length | Description | Always Exists (when 200 SUCCESS)
 authKey | string | 36 | authKey for session.  See [requests](Request Data) for what to do with this.  | Yes
 
 #### Employee Information Storage
-There is no JSON response for this URI in the case of 200 SUCCESS.
+An empty JSON object is always returned in the case of 200 SUCCESS.
 
 #### Ticket Submission
-There is no JSON response for this URI in the case of 200 SUCCESS.
+An empty JSON object is always returned in the case of 200 SUCCESS.
 
