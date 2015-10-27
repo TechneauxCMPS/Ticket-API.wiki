@@ -32,7 +32,6 @@ As stated in [Responses](Responses),  failure responses may return a failure res
 > - The database server is not responding or is down
 >   - The received data is rejected
 >   - The web server replies with a “408 Request Timeout” HTTP Response
-> - There was an exception on the server that was caught
 
 #### Employee Information Storage
 
