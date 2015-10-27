@@ -6,7 +6,7 @@ In addition to the response codes in each of the workflows below, there are two 
 * If there is an uncaught server exception, the API may return a "500 Internal Server Error" code.  This will never contain a failure response object.
 * If there is a caught (handled) server exception, the API may return a "520 Unknown Error" code.  This should contain a failure response object.
 
-As stated in [Responses](Responses),  failure responses may return a failure response JSON object, but not always.  This is important to keep in mind when handling errors.
+As stated in [Response Data](Response Data),  failure responses may return a failure response JSON object, but not always.  This is important to keep in mind when handling errors.
 
 ---
 #### Authentication
