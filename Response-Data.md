@@ -6,7 +6,7 @@ This document lays out the format of the responses from the API.  Response data 
         "authKey": "h3r3-is-s0m3-k1nd-0f-4uth-k3y",
     }
 
-The formats below only apply for 200 SUCCESS responses.  'Failure' responses (see [URIs](URIs) for the failure HTTP codes for a given request) return a special JSON object that takes the form detailed in the table below.
+The formats below only apply for 200 SUCCESS responses.  'Failure' responses (see [URIs](URIs) for the failure HTTP codes for a given request) usually return a special JSON object that takes the form detailed in the table below.  Be careful though, not all failure responses will have this object.  If there are timeouts or exceptions thrown that are not caught, the API may not create a nicely packaged failure response.  
 
 Key  | Type | Length | Description | Always Exists
 -----| ---- | ---------- | ---------- | -------
