@@ -2,6 +2,12 @@
 
 These workflows are a rough description of what will be implemented. In a couple of days to a week or so, we will decide on the parameters that must be passed into each URI and post them to this wiki. The methods used should remain the same (GET/POST).
 
+In addition to the response codes in each of the workflows below, there are two additional codes that may be returned.  
+* If there is an uncaught server exception, the API may return a "500 Internal Server Error" code.  This will never contain a failure response object.
+* If there is a caught (handled) server exception, the API may return a "520 Unknown Error" code.  This should contain a failure response object.
+
+As stated in [Responses](Responses),  failure responses may return a failure response JSON object, but not always.  This is important to keep in mind when handling errors.
+
 ---
 #### Authentication
 
@@ -26,6 +32,7 @@ These workflows are a rough description of what will be implemented. In a couple
 > - The database server is not responding or is down
 >   - The received data is rejected
 >   - The web server replies with a “408 Request Timeout” HTTP Response
+> - There was an exception on the server that was caught
 
 #### Employee Information Storage
 
