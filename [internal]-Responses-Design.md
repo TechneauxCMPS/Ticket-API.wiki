@@ -2,7 +2,7 @@
 
 ### FailureResponse
 
-`FailureResponse` must take in an error_code, nice_message, debug_message, and a traceback string in its `__init__` method. Please ensure that the response uses camel case keys in the response itself (not the Python class).
+`FailureResponse` must take in an error_code, nice_message, and debug_message in its `__init__` method. Please ensure that the response uses camel case keys in the response itself (not the Python class).
 
 `FailureResponse` must implement a method called `as_json()` which will convert the provided data into json via the `json.dumps()` method.
 
