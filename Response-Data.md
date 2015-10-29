@@ -12,7 +12,6 @@ Key  | Type | Length | Description | Always Exists
 -----| ---- | ---------- | ---------- | -------
 niceMessage | string | ?? | A 'nice' error message this could be shown to the user | Yes
 debugMessage | string | ?? | A more technical error message that could be used to debug why a failure was returned   | Yes
-traceback | string | ?? |  In the case of a server exception, the server's traceback will be included | No
 
 
 
