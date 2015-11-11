@@ -29,9 +29,6 @@ As stated in [Response Data](Response Data),  failure responses may return a fai
 > - The login information is invalid
 >   - A session id is not created
 >   - The web server replies with a “401 Unauthorized” HTTP Response
-> - The database server is not responding or is down
->   - The received data is rejected
->   - The web server replies with a “408 Request Timeout” HTTP Response
 
 #### Employee Information Storage
 
@@ -52,9 +49,6 @@ As stated in [Response Data](Response Data),  failure responses may return a fai
 > - The request was sent by an unauthorized application (session id not found)
 >   - The received data is rejected
 >   - The web server replies with a “401 Unauthorized” HTTP Response
-> - The database server is not responding or is down
->   - The received data is rejected
->   - The web server replies with a “408 Request Timeout” HTTP Response
 
 #### Ticket Submission
 
@@ -76,9 +70,6 @@ As stated in [Response Data](Response Data),  failure responses may return a fai
 > - The request was sent by an unauthorized application
 >   - The received data is rejected
 >   - The web server replies with a “401 Unauthorized” HTTP Response
-> - The database server is not responding or is down
->   - The received data is rejected
->   - The web server replies with a “408 Request Timeout” HTTP Response
 > - The picture received is not of the correct format
 >   - The received data is rejected
 >   - The web server replies with a “415 Unsupported Media Type” HTTP Response
