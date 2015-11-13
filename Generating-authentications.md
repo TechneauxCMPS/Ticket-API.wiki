@@ -1,6 +1,6 @@
 # Generate authentications for customers
 
-### Abstract
+### Background
 
 > In order for the API to be of any use, there must exist authentications within the `ticketapi.Authentication` table. This table contains only a few columns at the time of writing this document. Those columns are `companyID`, `hash`, and `salt`--as well as the link to the techneaux company table. To fully populate these columns, three things must exist: a techneaux company name, a companyID for mapping (the username), and a password.
 
