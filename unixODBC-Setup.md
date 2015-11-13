@@ -1,14 +1,14 @@
 # unixODBC Setup Help Page
 
-## Background
+### Background
 
 The database connection to the Techneaux ticket database is handled and configured through an implementation of ODBC known as `unixODBC`. In order to connect to the ticket database, we chose `FreeTDS` which is a set of libraries used to interface with SQL Server databases. There is also one last piece to this puzzle. FreeTDS and unixODBC are disjoin; there is no initial relation between the two libraries. So, in order to interface with FreeTDS via unixODBC, we used `freetdsodbc` which is an adapter (driver) that allows unixODBC to communicate with FreeTDS.
 
-## Caveats
+### Caveats
 
 It is unfortunate that the driver file provided by freetdsodbc is non-executable because unixODBC requires this file to have executable permissions. In order to fix this problem, simply chmod the appropriate library file (`libtdsodbc.so`).
 
-## Configuration
+### Configuration
 
 There exist two files that allow connection to happen. The first file is `/etc/odbcinst.ini` and the second `/etc/odbc.ini`. Here I will show the files and then give a brief description of each line. It is important to know that these files have many more options, but I will only explain the essential configuration rules to get the ticket-api up and running.
 
