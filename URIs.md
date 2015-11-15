@@ -70,6 +70,4 @@ As stated in [Response Data](Response Data),  failure responses may return a fai
 > - The request was sent by an unauthorized application
 >   - The received data is rejected
 >   - The web server replies with a “401 Unauthorized” HTTP Response
-> - The picture received is not of the correct format
->   - The received data is rejected
->   - The web server replies with a “415 Unsupported Media Type” HTTP Response
+
