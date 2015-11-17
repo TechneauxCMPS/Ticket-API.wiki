@@ -34,7 +34,7 @@ Field | Type | Length | Description | Nullable | Constraints
 ticketID | Integer | - | A surrogate key for a ticket instance. | No | PK
 description | String | 1024 | Description of the issue. | No | -
 location | String | 64 | Location/site where the issue is occurring. | Yes | -
-photo | String | Unlimited | Image taken by the employee as a base64 encoded string. | Yes | -
+photo | BLOB | Unlimited | Image taken by the employee as a base64 encoded string. | Yes | -
 creationTime | DateTime | - | The DateTime of the ticket creation. | No | -
 authKey | String | 32 | GUID of the Session instance creating the ticket. | No | FK
 
@@ -100,31 +100,30 @@ authKey | String | 32 | GUID of the Session instance creating the ticket. | No |
 	ALTER TABLE [ticketapi].[Session] CHECK CONSTRAINT [FK_TicketAPI_Session_companyID_Authentication_companyID]
 	GO
 #### Ticket Table
-	CREATE TABLE [ticketapi].[Ticket](
-		[ticketID] [int] IDENTITY(1,1) NOT NULL,
-		[description] [varchar](1024) NOT NULL,
-		[location] [varchar](64) NULL,
-		[photo] [text] NULL,
-		[creationTime] [datetime] NOT NULL
-	)
-	SET ANSI_PADDING ON
-	ALTER TABLE [ticketapi].[Ticket] ADD [authKey] [varchar](36) NOT NULL
-	 CONSTRAINT [PrimaryKey_TicketAPI_Ticket] PRIMARY KEY CLUSTERED 
-	(
-		[ticketID] ASC
-	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
-	
-	GO
-	
-	SET ANSI_PADDING OFF
-	GO
-	
-	ALTER TABLE [ticketapi].[Ticket] ADD  DEFAULT (getdate()) FOR [creationTime]
-	GO
-	
-	ALTER TABLE [ticketapi].[Ticket]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey] FOREIGN KEY([authKey])
-	REFERENCES [ticketapi].[Session] ([authKey])
-	GO
-	
-	ALTER TABLE [ticketapi].[Ticket] CHECK CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]
-	GO
+    CREATE TABLE [ticketapi].[Ticket](
+    	[ticketID] [int] IDENTITY(1,1) NOT NULL,
+    	[description] [nvarchar](1024) NOT NULL,
+    	[location] [nvarchar](64) NULL,
+    	[photo] [varbinary](max) NULL,
+    	[creationTime] [datetime] NOT NULL,
+    	[authKey] [nvarchar](36) NOT NULL,
+     CONSTRAINT [PrimaryKey_TicketAPI_Ticket] PRIMARY KEY CLUSTERED 
+    (
+	[ticketID] ASC
+     )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON,     ALLOW_PAGE_LOCKS = ON)
+     )
+
+    GO
+     
+    SET ANSI_PADDING OFF
+    GO
+
+ALTER TABLE [ticketapi].[Ticket] ADD  DEFAULT (getdate()) FOR [creationTime]
+GO
+
+    ALTER TABLE [ticketapi].[Ticket]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]     FOREIGN KEY([authKey])
+    REFERENCES [ticketapi].[Session] ([authKey])
+    GO
+
+    ALTER TABLE [ticketapi].[Ticket] CHECK CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]
+    GO
