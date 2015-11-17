@@ -9,8 +9,7 @@
 > A tool was created to solve the problem mentioned above called `genauth`. This tool is located in the apps folder of the ticketapi package. In order to use this tool, you must be located at the parent directory to the root of the package and you must be logged in as the `ticket-api` user. The steps to get to this point are:
 
 ```
-<ssh into techneaux ticket-api server>  # You cannot login as ticket-api directly, it has no password to prevent this
-sudo -i  # or equivalent command to login as root (this one requires sudo privileges)
+<ssh into techneaux ticket-api server>  # You cannot login as ticket-api directly, it has SSH prevention on passwords, login with a known username and the switch users to ticket-api. This is done to prevent brute force on the ticket-api user.
 su ticket-api
 cd /var/www/html
 ```
