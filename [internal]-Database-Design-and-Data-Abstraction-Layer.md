@@ -100,30 +100,30 @@ authKey | String | 32 | GUID of the Session instance creating the ticket. | No |
 	ALTER TABLE [ticketapi].[Session] CHECK CONSTRAINT [FK_TicketAPI_Session_companyID_Authentication_companyID]
 	GO
 #### Ticket Table
-    CREATE TABLE [ticketapi].[Ticket](
-    	[ticketID] [int] IDENTITY(1,1) NOT NULL,
-    	[description] [nvarchar](1024) NOT NULL,
-    	[location] [nvarchar](64) NULL,
-    	[photo] [varbinary](max) NULL,
-    	[creationTime] [datetime] NOT NULL,
-    	[authKey] [nvarchar](36) NOT NULL,
-     CONSTRAINT [PrimaryKey_TicketAPI_Ticket] PRIMARY KEY CLUSTERED 
-    (
-	[ticketID] ASC
-     )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON,     ALLOW_PAGE_LOCKS = ON)
-     )
+	CREATE TABLE [ticketapi].[Ticket](
+		[ticketID] [int] IDENTITY(1,1) NOT NULL,
+		[description] [nvarchar](1024) NOT NULL,
+		[location] [nvarchar](64) NULL,
+		[photo] [varbinary](max) NULL,
+		[creationTime] [datetime] NOT NULL,
+		[authKey] [nvarchar](36) NOT NULL,
+	 CONSTRAINT [PrimaryKey_TicketAPI_Ticket] PRIMARY KEY CLUSTERED 
+	(
+		[ticketID] ASC
+	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
+	)
 
-    GO
-     
-    SET ANSI_PADDING OFF
-    GO
+	GO
 
-ALTER TABLE [ticketapi].[Ticket] ADD  DEFAULT (getdate()) FOR [creationTime]
-GO
+	SET ANSI_PADDING OFF
+	GO
 
-    ALTER TABLE [ticketapi].[Ticket]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]     FOREIGN KEY([authKey])
-    REFERENCES [ticketapi].[Session] ([authKey])
-    GO
+	ALTER TABLE [ticketapi].[Ticket] ADD  DEFAULT (getdate()) FOR [creationTime]
+	GO
 
-    ALTER TABLE [ticketapi].[Ticket] CHECK CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]
-    GO
+	ALTER TABLE [ticketapi].[Ticket]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey] FOREIGN KEY([authKey])
+	REFERENCES [ticketapi].[Session] ([authKey])
+	GO
+
+	ALTER TABLE [ticketapi].[Ticket] CHECK CONSTRAINT [FK_TicketAPI_Ticket_authKey_Session_authKey]
+	GO
