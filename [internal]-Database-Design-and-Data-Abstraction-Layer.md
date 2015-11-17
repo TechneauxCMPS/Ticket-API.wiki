@@ -49,54 +49,49 @@ authKey | String | 32 | GUID of the Session instance creating the ticket. | No |
 
 #### Authentication Table
 	CREATE TABLE [ticketapi].[Authentication](
-		[companyID] [varchar](64) NOT NULL,
-		[password] [varchar](16) NOT NULL,
+		[companyID] [nvarchar](64) NOT NULL,
+		[hash] [nvarchar](256) NOT NULL,
+		[salt] [nvarchar](256) NOT NULL,
 		[techneauxTechCompanyID] [int] NOT NULL,
 	 CONSTRAINT [PK_TicketAPI_Authentication] PRIMARY KEY CLUSTERED 
 	(
 		[companyID] ASC
 	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
 	)
-	
+
 	GO
-	
-	SET ANSI_PADDING OFF
-	GO
-	
-	ALTER TABLE [ticketapi].[Authentication]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Authentication_techneauxTechCompanyID_Company_companyID] FOREIGN KEY([	techneauxTechCompanyID])
+
+	ALTER TABLE [ticketapi].[Authentication]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Authentication_techneauxTechCompanyID_Company_companyID] FOREIGN KEY([techneauxTechCompanyID])
 	REFERENCES [dbo].[Company] ([CompanyID])
 	GO
-	
+
 	ALTER TABLE [ticketapi].[Authentication] CHECK CONSTRAINT [FK_TicketAPI_Authentication_techneauxTechCompanyID_Company_companyID]
 	GO
 
 #### Session Table
 	CREATE TABLE [ticketapi].[Session](
-		[authKey] [varchar](36) NOT NULL,
-		[firstName] [varchar](32) NULL,
-		[lastName] [varchar](32) NULL,
-		[email] [varchar](64) NULL,
-		[phoneNumber] [varchar](32) NULL,
+		[authKey] [nvarchar](36) NOT NULL,
+		[firstName] [nvarchar](32) NULL,
+		[lastName] [nvarchar](32) NULL,
+		[email] [nvarchar](64) NULL,
+		[phoneNumber] [nvarchar](32) NULL,
 		[creationTime] [datetime] NOT NULL,
-		[companyID] [varchar](64) NOT NULL,
+		[companyID] [nvarchar](64) NOT NULL,
 	 CONSTRAINT [PrimaryKey_TicketAPI_Session] PRIMARY KEY CLUSTERED 
 	(
 		[authKey] ASC
 	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
 	)
-	
+
 	GO
-	
-	SET ANSI_PADDING OFF
-	GO
-	
+
 	ALTER TABLE [ticketapi].[Session] ADD  DEFAULT (getdate()) FOR [creationTime]
 	GO
-	
+
 	ALTER TABLE [ticketapi].[Session]  WITH CHECK ADD  CONSTRAINT [FK_TicketAPI_Session_companyID_Authentication_companyID] FOREIGN KEY([companyID])
 	REFERENCES [ticketapi].[Authentication] ([companyID])
 	GO
-	
+
 	ALTER TABLE [ticketapi].[Session] CHECK CONSTRAINT [FK_TicketAPI_Session_companyID_Authentication_companyID]
 	GO
 #### Ticket Table
