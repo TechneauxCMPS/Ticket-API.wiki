@@ -41,8 +41,6 @@ creationTime | DateTime | - | The DateTime of the ticket creation. | No | -
 authKey | String | 32 | GUID of the Session instance creating the ticket. | No | FK
 
 
-# ERD
-![A sweet diagram.](http://i.imgur.com/iPGPcz0.png)
 
 # SQL Server Create Statements
 
