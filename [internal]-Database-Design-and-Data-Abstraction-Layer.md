@@ -15,14 +15,16 @@ companyID | String | 64 | The credential set that the session used to authentica
 
 ------------------------------------------------------------------------------
 
-#### Company
-A Company is a set of authentication data combined with a company name. These credentials are used during an authentication and are inherently tied to the creation of an instance of the Session entity.
+#### Authentication
+An Authentication is a link to a Techneaux Tech company along with the login details for that company.
+A link to this table is made when a new session is established.
 
 Field | Type | Length | Description | Nullable | Constraints
 ----- | ---- | ------ | ----------- | -------- | -----------
 companyID | String | 64 | The shortened version of the companyName used to login. | No | PK
-companyName | String | 64 | The canonical name of a company. | No | Unique
-password | String | 16 | The password used for authentication. | No | -
+hash | String | 256 | The hash used for authentication. | No | -
+salt | String | 256 | The salt used for authentication. | No | -
+techneauxTechCompanyID | Integer | - | A FK to the Techneaux Tech comapny table. | No | - 
 
 ------------------------------------------------------------------------------
 
