@@ -14,7 +14,7 @@
 
 #### Parameters
 
-> - `ticket-id` - this is a positional parameter and must be the first parameter passed to the CLI. It represents the ticketID in the ticketapi.Ticket table. You must find the ticketID you want to view before using this tool
+> - `ticket-id` - This argument represents the ticketID in the ticketapi.Ticket table. If this argument is not provided `--ticket-id` or `-t`, then the last photo in the database will be retrieved.
 > - `save` - this must be passed in as either `--save` or `-s` and takes a filename. It is important to not that it does not take in a filepath, but a filename. The image retrieved from the database will be saved in the ticket-api root under saved_photos (e.g. /var/www/html/ticketapi/saved_photos/filename). This must also include the extension you want to save the photo as.
 > - `display` - this must be passed in as either `--display` or `-d` and requires an X session to display. This function will use `ImageMagick` to display the PIL image loaded from the database.
 
@@ -48,7 +48,8 @@ cd /var/www/html
 
 - Now you can use the `getphoto` CLI utility, here are some example usages
 ```
-python3 -m ticketapi.apps.getphoto 123 -d  # display the photo for ticketID 123
-python3 -m ticketapi.apps.getphoto 123 -s cat.jpg  # save the photo for ticketID 123 as cat.jpg
-python3 -m ticketapi.apps.getphoto 123 -s cat.png  # save the photo for ticketID 123 as cat.png
+python3 -m ticketapi.apps.getphoto -t 123 -d  # display the photo for ticketID 123
+python3 -m ticketapi.apps.getphoto -t 123 -s cat.jpg  # save the photo for ticketID 123 as cat.jpg
+python3 -m ticketapi.apps.getphoto -s cat.png  # save the photo for the last entered ticketID as cat.png
+python3 -m ticketapi.apps.getphoto -d  # save the photo for the last entered ticketID as cat.png
 ```
